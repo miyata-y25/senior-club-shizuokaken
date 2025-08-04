@@ -1,0 +1,574 @@
+@charset "utf-8";
+
+@import "variable";
+@import "basic/mixin";
+@import "basic/selector";
+
+
+/*==================================================================================================
+    サイト基礎
+==================================================================================================*/
+body {
+}
+
+
+/*==================================================================================================
+    main
+==================================================================================================*/
+.top-main {
+    background: url(../img/top/main.png) no-repeat;
+    background-size: cover;
+    background-position: center;
+    margin: 0 auto;
+    width: percentage(1280/1366);
+    height: 70vh;
+    min-height: 400px;
+    max-height: 626px;
+    position: relative;
+    border-radius: (20em/16);
+    padding-top: 7.5%;
+    @include max-screen($screen-xs) {
+        width: percentage(335/375);
+        padding-top: (50em/12);
+    }
+    &__ttl {
+        font-family: $ZenK-font;
+        font-size: (62em/16);
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        line-height: 1.2;
+        @include max-screen($screen-xs) {
+            font-size: (39em/12);
+        }
+        span {
+            background-color: #FFF;
+            display: inline-block;
+            margin: 0.2em 0;
+            @include max-screen($screen-xs) {
+                margin: 0.15em 0;
+            }
+            strong {
+                color: $red;
+                font-weight: 700;
+            }
+        }
+    }
+}
+
+.sec {
+    padding: 5em 20px;
+    @include max-screen($screen-xs) {
+        padding: 3em 20px;
+    }
+    &.-news {
+    }
+    &.-ivo {
+        background: $ivo;
+    }
+    &.-activities {
+    }
+    &.-cheer {
+        background: $red;
+        color: #FFF;
+        padding: 1.5em 20px;
+        position: relative;
+        &:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            z-index: 0;
+            transform: translate(-50%,-35%);
+            width: (112em/16);
+            height: (112em/16);
+            background: url(../img/top/cheer_ico.svg) no-repeat;
+            background-size: 100% auto;
+        }
+    }
+    &.-info {
+    }
+    &__ttl {
+        text-align: center;
+        margin-bottom: 2em;
+        font-family: $ZenM-font;
+        &:not(:first-child) {
+            margin-top: 3em;
+        }
+        .main {
+            font-size: (36em/16);
+            display: block;
+            @include max-screen($screen-xs) {
+                font-size: (26em/12);
+            }
+        }
+        .sub {
+            font-size: (16em/16);
+            display: block;
+            @include max-screen($screen-xs) {
+                font-size: (14em/12);
+            }
+        }
+        .red {
+            color: $red;
+        }
+        .jp {
+        }
+        .en {
+            font-weight: 900;
+        }
+    }
+    &__txt {
+        font-size: (18em/16);
+        line-height: (40/18);
+        text-align: center;
+        margin-bottom: 1em;
+        @include max-screen($screen-xs) {
+            font-size: (16em/12);
+            line-height: (30/16);
+            text-align: left;
+            br {
+                display: none;
+            }
+        }
+    }
+}
+
+.news-list {
+    max-width: 960px;
+    margin: 0 auto;
+    font-size: (18em/16);
+    @include max-screen($screen-xs) {
+        font-size: (16em/12);
+    }
+    &.-info {
+        li {
+            background: #FFF;
+            border-radius: (10em/18);
+            border: none;
+            @include max-screen($screen-sm) {
+                padding-left: (20em/18);
+            }
+            + li {
+                margin-top: 0.5em;
+            }
+            &:first-child {
+                border-top: none;
+            }
+        }
+    }
+    li {
+        border-bottom: 1px solid #CCC;
+        padding: (20em/18) (50em/18) (20em/18) (20em/18);
+        display: flex;
+        align-items: center;
+        position: relative;
+        flex-wrap: wrap;
+        @include max-screen($screen-sm) {
+            padding-right: (30em/12);
+            padding-left: 0;
+        }
+        &:after {
+            content: "";
+            width: 5px;
+            height: 5px;
+            background: #CCC;
+            position: absolute;
+            top: 50%;
+            right: (30em/18);
+            border-radius: 50em;
+            transform: translate(0,-50%);
+            transition: .3s;
+            @include max-screen($screen-sm) {
+                right: (10em/12);
+            }
+        }
+        &.new {
+            &:after {
+                background: $red;
+            }
+        }
+        &:first-child {
+            border-top: 1px solid #CCC;
+        }
+        .cate {
+            font-size: (14em/18);
+            width: (108em/14);
+            border-radius: 50em;
+            text-align: center;
+            font-weight: bold;
+            font-family: $ZenM-font;
+            padding: 0.25em 0;
+            letter-spacing: 0;
+            margin-right: 1em;
+            &.-event {
+                background: $red;
+                color: #FFF;
+            }
+            &.-news {
+                background: $ivo;
+                color: $red;
+            }
+        }
+        time {
+            display: block;
+            margin-right: 1em;
+            font-weight: 500;
+        }
+        a {
+            font-weight: 500;
+            &:hover {
+                color: $red;
+            }
+            @include min-screen($screen-sm + 1) {
+                flex: 1;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            @include max-screen($screen-sm) {
+                width: 100%;
+                margin-top: 0.5em;
+            }
+        }
+    }
+}
+.news-more {
+    text-align: center;
+    font-weight: 500;
+    font-size: (20em/16);
+    margin-top: 2em;
+    @include max-screen($screen-xs) {
+        font-size: (18em/12);
+    }
+    a {
+        display: inline-block;
+        color: $red;
+        @include max-screen($screen-xs) {
+            border-radius: 50em;
+            background: #f5f5f5;
+            width: 90%;
+            padding: 1em 0;
+        }
+        &:before {
+            content: "";
+            display: inline-block;
+            background: url(../img/common/ico_bar.svg) no-repeat;
+            background-size: 100% auto;
+            width: (18em/20);
+            height: (14.6em/20);
+            margin-right: 0.5em;
+            @include max-screen($screen-xs) {
+                width: (16em/18);
+                height: (13em/18);
+            }
+        }
+        &:hover {
+        }
+    }
+    &.--wt {
+        a {
+            color: #FFF;
+            border-color: #FFF;
+        }
+        img {
+            width: 2em;
+            margin-right: 0.5em;
+            margin-bottom: 0.25em;
+            vertical-align: middle;
+        }
+    }
+}
+
+.activities-list {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    &:after {
+        content: "";
+        width: percentage(320/1040);
+    }
+    li {
+        width: percentage(320/1040);
+        border-radius: (20em/16);
+        overflow: hidden;
+        margin-bottom: 4%;
+        @include max-screen($screen-xs) {
+            width: 100%;
+        }
+        a {
+            height: (280em/16);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+            @include max-screen($screen-xs) {
+                height: (160em/12);
+            }
+            &:before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 0;
+                background-repeat: no-repeat;
+                background-size: cover;
+                background-position: center;
+                text-align: center;
+                transition: transform 0.5s ease;
+            }
+            &:after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                background: url(../img/top/activities_arrow.svg) no-repeat;
+                width: (45em/16);
+                height: (45em/16);
+            }
+            &:hover {
+                &:before {
+                    transform: scale(1.1);
+                }
+                img {
+                    opacity: 1;
+                }
+            }
+            .ico {
+                width: (61em/16);
+                height: (61em/16);
+                display: block;
+                margin: 0 auto;
+                position: relative;
+                z-index: 1;
+            }
+            .txt {
+                font-size: (24em/16);
+                color: #FFF;
+                margin-top: 0.5em;
+                position: relative;
+                z-index: 1;
+            }
+        }
+        &.health a:before {
+            background-image: url(../img/top/activities_bg01.png);
+        }
+        &.fellow a:before {
+            background-image: url(../img/top/activities_bg02.png);
+        }
+        &.club a:before {
+            background-image: url(../img/top/activities_bg03.png);
+        }
+        &.each a:before {
+            background-image: url(../img/top/activities_bg04.png);
+        }
+        &.child a:before {
+            background-image: url(../img/top/activities_bg05.png);
+        }
+        &.other a:before {
+            background-image: url(../img/top/activities_bg06.png);
+        }
+    }
+}
+
+.cheer-ttl {
+    text-align: center;
+    font-size: (41em/16);
+    font-family: $ZenM-font;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0.5em;
+    padding-bottom: 0.5em;
+    @include max-screen($screen-xs) {
+        font-size: (22em/12);
+    }
+    &:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translate(-50%,0);
+        width: (46.77em/41);
+        height: (6.77em/41);
+        background: url(../img/top/cheer_ellipses.svg) no-repeat;
+        background-size: 100% auto;
+        @include max-screen($screen-xs) {
+            width: (46.77em/22);
+            height: (6.77em/22);
+        }
+    }
+}
+.cheer-list {
+    max-width: 1040px;
+    margin: 3em auto 0;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    &:after {
+        content: "";
+        width: percentage(320/1040);
+    }
+    @include max-screen($screen-xs) {
+        margin-top: 1.5em;
+    }
+    li {
+        width: percentage(320/1040);
+        overflow: hidden;
+        margin-bottom: 2%;
+        line-height: 1.4;
+        @include min-screen($screen-xs + 1) {
+            height: (74em/16)
+        }
+        @include max-screen($screen-xs) {
+            width: 100%;
+            margin-bottom: 0;
+            + li {
+                border-top: 1px solid #FFF;
+            }
+        }
+        a {
+            color: #FFF;
+            position: relative;
+            font-size: (18em/16);
+            padding: 0 2.5em 0 1em;
+            &:after {
+                content: "";
+                background: url(../img/common/arrow_r_wt.svg) no-repeat;
+                background-size: 100% auto;
+                width: (16.875em/18);
+                height: (16.875em/18);
+                @include pos-a(right,(15em/18),top,50%);
+                transform: translate(0,-50%);
+            }
+            @include min-screen($screen-xs + 1) {
+                display: flex;
+                align-items: center;
+                height: 100%;
+                border-radius: (10em/16);
+                border: 1px solid #FFF;
+                &:hover {
+                    background: #FFF;
+                    color: $red;
+                    &:after {
+                        background-image: url(../img/common/arrow_r.svg);
+                    }
+                }
+            }
+            @include max-screen($screen-xs) {
+                display: block;
+                font-size: (16em/12);
+                padding: 1em 2.5em 1em 0;
+
+            }
+        }
+    }
+}
+
+.club-list {
+    max-width: 1040px;
+    margin: 0 auto;
+    &__li {
+        font-size: (18em/16);
+        @include min-screen($screen-xs + 1) {
+            padding: 1.5em 0;
+            display: flex;
+            align-items: flex-start;
+            + li {
+                border-top: 1px solid #CCC;
+            }
+        }
+        @include max-screen($screen-xs) {
+            font-size: (16em/12);
+            + li {
+                margin-top: 1em;
+            }
+        }
+        &__ttl {
+            background: $red;
+            color:#FFF;
+            font-weight: 500;
+            @include min-screen($screen-xs + 1) {
+                text-align: center;
+                border-radius: 0 50em 50em 0;
+                width: (140em/18);
+                line-height: (44em/18);
+                pointer-events: none;
+            }
+            @include max-screen($screen-xs) {
+                padding: 1em;
+                position: relative;
+                &:after {
+                    content: "";
+                    background: url(../img/common/arrow_d_wt.svg) no-repeat;
+                    background-size: 100% auto;
+                    width: (16.875em/18);
+                    height: (16.875em/18);
+                    @include pos-a(right,(15em/18),top,50%);
+                    transform: translate(0,-50%) rotate(0);
+                    transform-origin: center;
+                    transition: .3s;
+                }
+                &.active {
+                    &:after {
+                        transform: translate(0,-50%) rotate(180deg);
+                    }
+                }
+            }
+        }
+        &__ul {
+            //display: flex;
+            //flex-wrap: wrap;
+            @include min-screen($screen-xs + 1) {
+                flex: 1;
+                margin-left: 1.5em;
+                display: block !important;
+            }
+            @include max-screen($screen-xs) {
+                display: none;
+            }
+            li {
+                padding-left: 0.75em;
+                position: relative;
+                line-height: 2;
+                @include min-screen($screen-xs + 1) {
+                    display: inline;
+                    margin-right: 1em;
+                }
+                @include max-screen($screen-xs) {
+                    padding-left: 0.9em;
+                    + li {
+                        border-top: 1px solid #CCC;
+                    }
+                    a {
+                        display: block;
+                        padding-top: 0.5em;
+                        padding-bottom: 0.5em;
+                    }
+                }
+                &:before {
+                    content: "";
+                    width: (8em/16);
+                    height: (8em/16);
+                    border-radius: 100%;
+                    background: $red;
+                    position: absolute;
+                    top: 0.5em;
+                    left: 0;
+                    @include max-screen($screen-xs) {
+                        top: 50%;
+                        transform: translate(0,-50%);
+                        width: (5em/12);
+                        height: (5em/12);
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+
